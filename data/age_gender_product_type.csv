@@ -1,0 +1,72 @@
+age_band,gender,product_type,trx
+00-02,Female,Brand,1
+00-02,Female,Generic,1720
+00-02,Male,Brand,10
+00-02,Male,Generic,1810
+00-02,Unspecified,Generic,148
+03-09,Female,Brand,1
+03-09,Female,Generic,4460
+03-09,Male,Brand,14
+03-09,Male,Generic,11238
+03-09,Unspecified,Generic,275
+10-19,Female,Brand,7
+10-19,Female,Generic,21328
+10-19,Male,Brand,82
+10-19,Male,Generic,34754
+10-19,Unspecified,Brand,1
+10-19,Unspecified,Generic,224
+20-39,Female,Brand,354
+20-39,Female,Branded Generic,4
+20-39,Female,Generic,142124
+20-39,Male,Brand,718
+20-39,Male,Branded Generic,2
+20-39,Male,Generic,128009
+20-39,Unspecified,Brand,2
+20-39,Unspecified,Generic,359
+40-59,Female,Brand,5745
+40-59,Female,Branded Generic,281
+40-59,Female,Generic,884261
+40-59,Male,Brand,5080
+40-59,Male,Branded Generic,134
+40-59,Male,Generic,693134
+40-59,Unspecified,Brand,4
+40-59,Unspecified,Generic,424
+60-64,Female,Brand,7368
+60-64,Female,Branded Generic,357
+60-64,Female,Generic,974080
+60-64,Male,Brand,6668
+60-64,Male,Branded Generic,154
+60-64,Male,Generic,852529
+60-64,Unspecified,Generic,350
+65-74,Female,Brand,47180
+65-74,Female,Branded Generic,2052
+65-74,Female,Generic,5517208
+65-74,Male,Brand,32132
+65-74,Male,Branded Generic,1277
+65-74,Male,Generic,4164380
+65-74,Unspecified,Brand,18
+65-74,Unspecified,Generic,1891
+75-84,Female,Brand,127740
+75-84,Female,Branded Generic,5005
+75-84,Female,Generic,13012962
+75-84,Male,Brand,60046
+75-84,Male,Branded Generic,2198
+75-84,Male,Generic,7691478
+75-84,Unspecified,Brand,7
+75-84,Unspecified,Generic,4292
+85+,Female,Brand,133172
+85+,Female,Branded Generic,2671
+85+,Female,Generic,11560654
+85+,Male,Brand,47773
+85+,Male,Branded Generic,1008
+85+,Male,Generic,5030906
+85+,Unspecified,Brand,27
+85+,Unspecified,Generic,10260
+Unspecified,Female,Brand,123
+Unspecified,Female,Branded Generic,3
+Unspecified,Female,Generic,11904
+Unspecified,Male,Brand,27
+Unspecified,Male,Generic,6867
+Unspecified,Unspecified,Brand,68
+Unspecified,Unspecified,Branded Generic,1
+Unspecified,Unspecified,Generic,8317

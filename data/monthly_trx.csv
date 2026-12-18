@@ -1,0 +1,216 @@
+month,product_type,channel,trx
+2022-09,Brand,Long-Term Care,8720
+2022-09,Brand,Retail,10463
+2022-09,Branded Generic,Long-Term Care,1
+2022-09,Branded Generic,Retail,3
+2022-09,Generic,Long-Term Care,611830
+2022-09,Generic,Retail,740305
+2022-10,Brand,Long-Term Care,8668
+2022-10,Brand,Retail,10905
+2022-10,Branded Generic,Long-Term Care,6
+2022-10,Branded Generic,Retail,80
+2022-10,Generic,Long-Term Care,627304
+2022-10,Generic,Retail,753798
+2022-11,Brand,Long-Term Care,8076
+2022-11,Brand,Retail,10555
+2022-11,Branded Generic,Long-Term Care,4
+2022-11,Branded Generic,Retail,138
+2022-11,Generic,Long-Term Care,610599
+2022-11,Generic,Retail,744138
+2022-12,Brand,Long-Term Care,8056
+2022-12,Brand,Retail,10119
+2022-12,Branded Generic,Long-Term Care,18
+2022-12,Branded Generic,Retail,233
+2022-12,Generic,Long-Term Care,621804
+2022-12,Generic,Retail,756728
+2023-01,Brand,Long-Term Care,7487
+2023-01,Brand,Retail,9567
+2023-01,Branded Generic,Long-Term Care,33
+2023-01,Branded Generic,Retail,287
+2023-01,Generic,Long-Term Care,623622
+2023-01,Generic,Retail,776190
+2023-02,Brand,Long-Term Care,6499
+2023-02,Brand,Retail,9311
+2023-02,Branded Generic,Long-Term Care,29
+2023-02,Branded Generic,Retail,332
+2023-02,Generic,Long-Term Care,563249
+2023-02,Generic,Retail,705852
+2023-03,Brand,Long-Term Care,7256
+2023-03,Brand,Retail,9939
+2023-03,Branded Generic,Long-Term Care,38
+2023-03,Branded Generic,Retail,455
+2023-03,Generic,Long-Term Care,632027
+2023-03,Generic,Retail,788822
+2023-04,Brand,Long-Term Care,6712
+2023-04,Brand,Retail,8585
+2023-04,Branded Generic,Long-Term Care,30
+2023-04,Branded Generic,Retail,441
+2023-04,Generic,Long-Term Care,570928
+2023-04,Generic,Retail,733681
+2023-05,Brand,Long-Term Care,6937
+2023-05,Brand,Retail,9319
+2023-05,Branded Generic,Long-Term Care,38
+2023-05,Branded Generic,Retail,502
+2023-05,Generic,Long-Term Care,626576
+2023-05,Generic,Retail,795308
+2023-06,Brand,Long-Term Care,6574
+2023-06,Brand,Retail,9075
+2023-06,Branded Generic,Long-Term Care,66
+2023-06,Branded Generic,Retail,506
+2023-06,Generic,Long-Term Care,627166
+2023-06,Generic,Retail,776581
+2023-07,Brand,Long-Term Care,6491
+2023-07,Brand,Retail,8494
+2023-07,Branded Generic,Long-Term Care,68
+2023-07,Branded Generic,Retail,492
+2023-07,Generic,Long-Term Care,598566
+2023-07,Generic,Retail,760517
+2023-08,Brand,Long-Term Care,6955
+2023-08,Brand,Retail,8870
+2023-08,Branded Generic,Long-Term Care,92
+2023-08,Branded Generic,Retail,533
+2023-08,Generic,Long-Term Care,643655
+2023-08,Generic,Retail,800694
+2023-09,Brand,Long-Term Care,6364
+2023-09,Brand,Retail,7940
+2023-09,Branded Generic,Long-Term Care,78
+2023-09,Branded Generic,Retail,572
+2023-09,Generic,Long-Term Care,592172
+2023-09,Generic,Retail,744586
+2023-10,Brand,Long-Term Care,6724
+2023-10,Brand,Retail,7968
+2023-10,Branded Generic,Long-Term Care,124
+2023-10,Branded Generic,Retail,645
+2023-10,Generic,Long-Term Care,622449
+2023-10,Generic,Retail,787698
+2023-11,Brand,Long-Term Care,6247
+2023-11,Brand,Retail,7428
+2023-11,Branded Generic,Long-Term Care,97
+2023-11,Branded Generic,Retail,652
+2023-11,Generic,Long-Term Care,607588
+2023-11,Generic,Retail,764541
+2023-12,Brand,Long-Term Care,6142
+2023-12,Brand,Retail,7452
+2023-12,Branded Generic,Long-Term Care,120
+2023-12,Branded Generic,Retail,595
+2023-12,Generic,Long-Term Care,603129
+2023-12,Generic,Retail,767689
+2024-01,Brand,Long-Term Care,6116
+2024-01,Brand,Retail,7227
+2024-01,Branded Generic,Long-Term Care,94
+2024-01,Branded Generic,Retail,568
+2024-01,Generic,Long-Term Care,617472
+2024-01,Generic,Retail,807079
+2024-02,Brand,Long-Term Care,5665
+2024-02,Brand,Retail,6797
+2024-02,Branded Generic,Long-Term Care,88
+2024-02,Branded Generic,Retail,489
+2024-02,Generic,Long-Term Care,574756
+2024-02,Generic,Retail,763074
+2024-03,Brand,Long-Term Care,5785
+2024-03,Brand,Retail,6706
+2024-03,Branded Generic,Long-Term Care,90
+2024-03,Branded Generic,Retail,534
+2024-03,Generic,Long-Term Care,597486
+2024-03,Generic,Retail,789390
+2024-04,Brand,Long-Term Care,5927
+2024-04,Brand,Retail,6876
+2024-04,Branded Generic,Long-Term Care,93
+2024-04,Branded Generic,Retail,445
+2024-04,Generic,Long-Term Care,610590
+2024-04,Generic,Retail,804721
+2024-05,Brand,Long-Term Care,5945
+2024-05,Brand,Retail,7026
+2024-05,Branded Generic,Long-Term Care,116
+2024-05,Branded Generic,Retail,449
+2024-05,Generic,Long-Term Care,609646
+2024-05,Generic,Retail,821178
+2024-06,Brand,Long-Term Care,5456
+2024-06,Brand,Retail,6303
+2024-06,Branded Generic,Long-Term Care,79
+2024-06,Branded Generic,Retail,400
+2024-06,Generic,Long-Term Care,585752
+2024-06,Generic,Retail,773094
+2024-07,Brand,Long-Term Care,5634
+2024-07,Brand,Retail,6680
+2024-07,Branded Generic,Long-Term Care,76
+2024-07,Branded Generic,Retail,452
+2024-07,Generic,Long-Term Care,625263
+2024-07,Generic,Retail,827692
+2024-08,Brand,Long-Term Care,5267
+2024-08,Brand,Retail,6672
+2024-08,Branded Generic,Long-Term Care,73
+2024-08,Branded Generic,Retail,388
+2024-08,Generic,Long-Term Care,611932
+2024-08,Generic,Retail,819974
+2024-09,Brand,Long-Term Care,5152
+2024-09,Brand,Retail,6083
+2024-09,Branded Generic,Long-Term Care,97
+2024-09,Branded Generic,Retail,357
+2024-09,Generic,Long-Term Care,598632
+2024-09,Generic,Retail,786861
+2024-10,Brand,Long-Term Care,5100
+2024-10,Brand,Retail,6449
+2024-10,Branded Generic,Long-Term Care,81
+2024-10,Branded Generic,Retail,390
+2024-10,Generic,Long-Term Care,629683
+2024-10,Generic,Retail,855580
+2024-11,Brand,Long-Term Care,4658
+2024-11,Brand,Retail,6057
+2024-11,Branded Generic,Long-Term Care,90
+2024-11,Branded Generic,Retail,297
+2024-11,Generic,Long-Term Care,607151
+2024-11,Generic,Retail,790395
+2024-12,Brand,Long-Term Care,4920
+2024-12,Brand,Retail,6205
+2024-12,Branded Generic,Long-Term Care,68
+2024-12,Branded Generic,Retail,330
+2024-12,Generic,Long-Term Care,644606
+2024-12,Generic,Retail,836450
+2025-01,Brand,Long-Term Care,4578
+2025-01,Brand,Retail,5689
+2025-01,Branded Generic,Long-Term Care,74
+2025-01,Branded Generic,Retail,317
+2025-01,Generic,Long-Term Care,634345
+2025-01,Generic,Retail,840788
+2025-02,Brand,Long-Term Care,3525
+2025-02,Brand,Retail,4127
+2025-02,Branded Generic,Long-Term Care,52
+2025-02,Branded Generic,Retail,280
+2025-02,Generic,Long-Term Care,593146
+2025-02,Generic,Retail,773512
+2025-03,Brand,Long-Term Care,3518
+2025-03,Brand,Retail,4465
+2025-03,Branded Generic,Long-Term Care,48
+2025-03,Branded Generic,Retail,249
+2025-03,Generic,Long-Term Care,637395
+2025-03,Generic,Retail,840665
+2025-04,Brand,Long-Term Care,3642
+2025-04,Brand,Retail,4646
+2025-04,Branded Generic,Long-Term Care,51
+2025-04,Branded Generic,Retail,230
+2025-04,Generic,Long-Term Care,632699
+2025-04,Generic,Retail,837431
+2025-05,Brand,Long-Term Care,4100
+2025-05,Brand,Retail,4548
+2025-05,Branded Generic,Long-Term Care,25
+2025-05,Branded Generic,Retail,157
+2025-05,Generic,Long-Term Care,642067
+2025-05,Generic,Retail,852445
+2025-06,Brand,Long-Term Care,4496
+2025-06,Brand,Retail,4293
+2025-06,Branded Generic,Long-Term Care,15
+2025-06,Branded Generic,Retail,115
+2025-06,Generic,Long-Term Care,652382
+2025-06,Generic,Retail,831043
+2025-07,Brand,Long-Term Care,5142
+2025-07,Brand,Retail,4362
+2025-07,Branded Generic,Long-Term Care,4
+2025-07,Branded Generic,Retail,55
+2025-07,Generic,Long-Term Care,668506
+2025-07,Generic,Retail,871900
+2025-08,Brand,Long-Term Care,4533
+2025-08,Brand,Retail,4100
+2025-08,Branded Generic,Retail,23
+2025-08,Generic,Long-Term Care,650384
+2025-08,Generic,Retail,845389

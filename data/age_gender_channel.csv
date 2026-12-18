@@ -1,0 +1,61 @@
+age_band,gender,channel,trx
+00-02,Female,Long-Term Care,1482
+00-02,Female,Retail,239
+00-02,Male,Long-Term Care,1583
+00-02,Male,Retail,237
+00-02,Unspecified,Long-Term Care,79
+00-02,Unspecified,Retail,69
+03-09,Female,Long-Term Care,1514
+03-09,Female,Retail,2947
+03-09,Male,Long-Term Care,2750
+03-09,Male,Retail,8502
+03-09,Unspecified,Long-Term Care,32
+03-09,Unspecified,Retail,243
+10-19,Female,Long-Term Care,1864
+10-19,Female,Retail,19471
+10-19,Male,Long-Term Care,3527
+10-19,Male,Retail,31309
+10-19,Unspecified,Long-Term Care,52
+10-19,Unspecified,Retail,173
+20-39,Female,Long-Term Care,17164
+20-39,Female,Retail,125318
+20-39,Male,Long-Term Care,29066
+20-39,Male,Retail,99663
+20-39,Unspecified,Long-Term Care,245
+20-39,Unspecified,Retail,116
+40-59,Female,Long-Term Care,231321
+40-59,Female,Retail,658966
+40-59,Male,Long-Term Care,256724
+40-59,Male,Retail,441624
+40-59,Unspecified,Long-Term Care,277
+40-59,Unspecified,Retail,151
+60-64,Female,Long-Term Care,301839
+60-64,Female,Retail,679966
+60-64,Male,Long-Term Care,337691
+60-64,Male,Retail,521660
+60-64,Unspecified,Long-Term Care,232
+60-64,Unspecified,Retail,118
+65-74,Female,Long-Term Care,1958835
+65-74,Female,Retail,3607605
+65-74,Male,Long-Term Care,1558711
+65-74,Male,Retail,2639078
+65-74,Unspecified,Long-Term Care,1180
+65-74,Unspecified,Retail,729
+75-84,Female,Long-Term Care,5714083
+75-84,Female,Retail,7431624
+75-84,Male,Long-Term Care,2794650
+75-84,Male,Retail,4959072
+75-84,Unspecified,Long-Term Care,3152
+75-84,Unspecified,Retail,1147
+85+,Female,Long-Term Care,6770068
+85+,Female,Retail,4926429
+85+,Male,Long-Term Care,2422251
+85+,Male,Retail,2657436
+85+,Unspecified,Long-Term Care,9138
+85+,Unspecified,Retail,1149
+Unspecified,Female,Long-Term Care,982
+Unspecified,Female,Retail,11048
+Unspecified,Male,Long-Term Care,1014
+Unspecified,Male,Retail,5880
+Unspecified,Unspecified,Long-Term Care,274
+Unspecified,Unspecified,Retail,8112

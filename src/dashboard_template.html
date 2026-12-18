@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alzheimer's Prescription Analytics</title>
+<meta name="description" content="Interactive dashboard of 51.3M U.S. Alzheimer's prescriptions, Sep 2022 to Aug 2025.">
+<script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js"></script>
+<style>
+:root{color-scheme:light;--page:#f6f7f9;--surface:#fff;--ink:#191919;--muted:#5f6368;--line:#e3e5e8;--s1:#257de0;--s2:#f47230;--s3:#00b894}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#101010;--surface:#191919;--ink:#efefef;--muted:#a6a6a6;--line:#333;--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header,footer{max-width:1240px;margin:auto;padding:0 24px}
+header{padding-top:36px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+p{margin:0}.sub,footer{color:var(--muted)}
+a{color:var(--s1)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}
+.kpis div,section{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.kpis div{padding:16px 18px;color:var(--muted);font-size:14px}
+.kpis b{display:block;font-size:28px;line-height:1.25;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{padding:18px;min-width:0}
+h2{font-size:18px;line-height:1.35;margin:0 0 2px}
+section>p{font-size:14px;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;font-size:13px;color:var(--muted)}
+.controls label{display:flex;align-items:center;gap:6px}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+select:focus-visible,summary:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.plot{height:390px}
+details{font-size:13px;margin-top:6px}summary{cursor:pointer;color:var(--muted)}
+.scroll{max-height:260px;overflow:auto}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+footer{font-size:13px;padding-top:24px;padding-bottom:40px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){main,header,footer{padding-left:14px;padding-right:14px}h1{font-size:25px}.kpis b{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Who prescribes Alzheimer's drugs, to whom, and where</h1>
+<p class="sub">U.S. prescriptions, September 2022 to August 2025 · <a href="https://github.com/Saakshaat007/alzheimers-prescription-analytics">Code and findings on GitHub</a></p>
+</header>
+<main>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<section><h2>Generic volume rises slowly while brands shrink</h2><p>Monthly totals. Generics are about 99% of volume, so brands get their own view.</p>
+<div class="controls"><label>Product type <select id="q1t"><option value="g">Generic</option><option value="b">Brand and branded generic</option></select></label><label>Measure <select id="q1m"><option value="trx">Prescriptions</option><option value="usd">Pharmacy dollars</option></select></label><label>Channel <select id="q1c"><option>All</option><option>Retail</option><option>Long-Term Care</option></select></label></div>
+<div class="plot" id="q1"></div><details><summary>Show data table</summary><div class="scroll" id="t1"></div></details></section>
+<section><h2>Women aged 75 and over are the largest group</h2><p>Prescriptions by age band and gender. Unspecified values are left out.</p>
+<div class="controls"><label>Show <select id="q2v"><option>All prescriptions</option><optgroup label="By channel"><option>Retail</option><option>Long-Term Care</option></optgroup><optgroup label="By product type"><option>Brand</option><option>Branded Generic</option><option>Generic</option></optgroup></select></label></div>
+<div class="plot" id="q2"></div><details><summary>Show data table</summary><div class="scroll" id="t2"></div></details></section>
+<section><h2>Internal medicine leads, and neurology is almost all retail</h2><p>Totals by prescriber specialty, split by channel.</p>
+<div class="controls"><label>Measure <select id="q3m"><option value="trx">Prescriptions</option><option value="usd">Pharmacy dollars</option></select></label><label>Show top <select id="q3n"><option>5</option><option selected>10</option><option>15</option><option>25</option></select></label></div>
+<div class="plot" id="q3"></div><details><summary>Show data table</summary><div class="scroll" id="t3"></div></details></section>
+<section><h2>Most drugs lean retail, with Zunveyl the exception</h2><p>Each product's split between channels. Hover for totals.</p>
+<div class="controls"><label>Measure <select id="q4m"><option value="trx">Prescriptions</option><option value="usd">Pharmacy dollars</option></select></label><label>Show top <select id="q4n"><option>5</option><option>10</option><option selected>15</option></select></label></div>
+<div class="plot" id="q4"></div><details><summary>Show data table</summary><div class="scroll" id="t4"></div></details></section>
+</div>
+</main>
+<footer>Built by Saakshaat Saini from summary tables of a National Prescription Audit (NPA) extract. Dollars are pharmacy dollars as reported in the source. Long-Term Care is the source's only non-retail channel.</footer>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id), css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const sum=a=>a.reduce((x,y)=>x+y,0), uniq=a=>[...new Set(a)], CH=["Retail","Long-Term Care"];
+const full=n=>Math.round(n).toLocaleString("en-US");
+const short=(n,usd)=>(usd?"$":"")+(n>=1e9?(n/1e9).toFixed(1)+"B":n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(1)+"K":full(n));
+const small=new Set(["HCL","HBR","ER","XR","ODT"]);
+const name=s=>s.toLowerCase().replace(/(^|[ \/])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).split(" ").map(w=>small.has(w.toUpperCase())?w.toUpperCase():w).join(" ").replace("HCL","HCl").replace("HBR","HBr");
+function table(id,head,rows){$(id).innerHTML="<table><thead><tr>"+head.map(h=>`<th scope="col">${h}</th>`).join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(c=>`<td>${typeof c==="number"?full(c):c}</td>`).join("")+"</tr>").join("")+"</tbody></table>"}
+function draw(id,traces,over){
+  const ax={gridcolor:css("--line"),linecolor:css("--line"),zeroline:false,automargin:true,fixedrange:true};
+  const l={paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",font:{family:"system-ui,-apple-system,Segoe UI,sans-serif",size:12,color:css("--muted")},margin:{l:10,r:16,t:34,b:30},legend:{orientation:"h",x:0,y:1.02,yanchor:"bottom",traceorder:"normal"},hoverlabel:{bgcolor:css("--surface"),bordercolor:css("--line"),font:{color:css("--ink")}},bargap:.32,...over};
+  l.xaxis={...ax,...over.xaxis};l.yaxis={...ax,...over.yaxis};
+  Plotly.react(id,traces,l,{displayModeBar:false,responsive:true});
+}
+function q1(){
+  const usd=$("q1m").value==="usd"; $("q1c").disabled=usd; if(usd)$("q1c").value="All";
+  const ch=$("q1c").value, types=$("q1t").value==="g"?["Generic"]:["Brand","Branded Generic"], col={Generic:"--s1",Brand:"--s2","Branded Generic":"--s3"};
+  const src=usd?D.monthly_spend.map(r=>[r[0],r[1],"All",r[2]]):D.monthly_trx.filter(r=>ch==="All"||r[2]===ch), months=uniq(src.map(r=>r[0])).sort();
+  const val=(m,t)=>sum(src.filter(r=>r[0]===m&&r[1]===t).map(r=>r[3]));
+  draw("q1",types.map(t=>({x:months,y:months.map(m=>val(m,t)),name:t,mode:"lines",line:{color:css(col[t]),width:2},hovertemplate:(usd?"$":"")+"%{y:,.0f}<extra>"+t+"</extra>"})),{showlegend:types.length>1,hovermode:"x unified",xaxis:{type:"date",showgrid:false,hoverformat:"%B %Y"},yaxis:{rangemode:"tozero",tickprefix:usd?"$":"",tickformat:"~s",title:{text:usd?"Pharmacy dollars":"Prescriptions"}}});
+  table("t1",["Month",...types],months.map(m=>[m,...types.map(t=>val(m,t))]));
+}
+function q2(){
+  const v=$("q2v").value, src=(["Brand","Branded Generic","Generic"].includes(v)?D.age_gender_product_type:D.age_gender_channel).filter(r=>v==="All prescriptions"||r[2]===v);
+  const ages=["00-02","03-09","10-19","20-39","40-59","60-64","65-74","75-84","85+"], f=(a,g)=>sum(src.filter(r=>r[0]===a&&r[1]===g).map(r=>r[3]));
+  draw("q2",[["Female","--s1"],["Male","--s2"]].map(([g,c])=>({type:"bar",x:ages,y:ages.map(a=>f(a,g)),name:g,marker:{color:css(c),cornerradius:4,line:{color:css("--surface"),width:1}},hovertemplate:"%{y:,.0f}<extra>"+g+", %{x}</extra>"})),{xaxis:{type:"category",showgrid:false,title:{text:"Age band"}},yaxis:{tickformat:"~s",title:{text:"Prescriptions"}}});
+  table("t2",["Age band","Female","Male"],ages.map(a=>[a,f(a,"Female"),f(a,"Male")]));
+}
+function split(rows,n){const names=uniq(rows.map(r=>r[0])).slice(0,n);return names.map(x=>[name(x),...CH.map(c=>sum(rows.filter(r=>r[0]===x&&r[1]===c).map(r=>r[2])))])}
+function bars(id,tid,rows,usd,share){
+  const r=[...rows].reverse(), p=usd?"$":"";
+  draw(id,CH.map((c,i)=>({type:"bar",orientation:"h",y:r.map(x=>x[0]),x:r.map(x=>share?100*x[i+1]/(x[1]+x[2]):x[i+1]),customdata:r.map(x=>[p+full(x[i+1]),100*x[i+1]/(x[1]+x[2])]),name:c,marker:{color:css(i?"--s2":"--s1"),line:{color:css("--surface"),width:1}},hovertemplate:"%{customdata[0]} (%{customdata[1]:.0f}%)<extra>"+c+"</extra>"})),{barmode:"stack",xaxis:share?{ticksuffix:"%",range:[0,100],title:{text:usd?"Share of pharmacy dollars":"Share of prescriptions"}}:{tickprefix:p,tickformat:"~s",title:{text:usd?"Pharmacy dollars":"Prescriptions"}},yaxis:{showgrid:false,ticksuffix:"  "}});
+  $(id).style.height=Math.max(390,rows.length*22+100)+"px";Plotly.Plots.resize(id);
+  table(tid,[id==="q3"?"Specialty":"Product",...CH],rows);
+}
+function q3(){const usd=$("q3m").value==="usd";[...$("q3n").options].forEach(o=>o.disabled=usd&&+o.value>10);if(usd&&+$("q3n").value>10)$("q3n").value="10";bars("q3","t3",split(usd?D.specialty_spend:D.specialty_trx,+$("q3n").value),usd,false)}
+function q4(){const usd=$("q4m").value==="usd";bars("q4","t4",split(usd?D.product_spend:D.product_trx,+$("q4n").value),usd,true)}
+const tot=sum(D.monthly_trx.map(r=>r[3])), part=f=>sum(D.monthly_trx.filter(f).map(r=>r[3]))/tot*100;
+$("kpis").innerHTML=[[short(tot),"prescriptions over 36 months"],[short(sum(D.monthly_spend.map(r=>r[2])),1),"in pharmacy dollars"],[part(r=>r[1]==="Generic").toFixed(0)+"%","of prescriptions are generic"],[part(r=>r[2]===CH[1]).toFixed(0)+"%","go through long-term care"]].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("");
+const all=()=>{q1();q2();q3();q4()};
+[["q1t",q1],["q1m",q1],["q1c",q1],["q2v",q2],["q3m",q3],["q3n",q3],["q4m",q4],["q4n",q4]].forEach(([i,f])=>$(i).addEventListener("change",f));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",all);all();
+</script>
+</body>
+</html>
