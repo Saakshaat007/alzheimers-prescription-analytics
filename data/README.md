@@ -39,5 +39,3 @@ was between 1 and 10 and is withheld.
 | `results/price_gap.csv`, `results/price_by_product.csv` | the retail and long-term care price gap | `analysis.py` |
 | `results/forecast.csv`, `results/forecast_scorecard.csv` | six-month forecast and model tests | `analysis.py` |
 | `results/calendar_effect.csv` | trend and calendar effect | `analysis.py` |
-
-The MIT License covers the code only. Rights in the underlying data stay with its provider.

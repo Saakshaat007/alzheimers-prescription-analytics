@@ -16,7 +16,6 @@ pipeline, a seven-page interactive dashboard, and answers a brand or market-insi
 ![Plotly](https://img.shields.io/badge/Plotly-3F4F75?logo=plotly&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 
 [**Dashboard**](https://saakshaat007.github.io/alzheimers-prescription-analytics/) ·
 [Findings](docs/findings.md) ·
@@ -156,8 +155,6 @@ Then open `docs/index.html`.
 
 Both extracts were provided for graduate coursework (DAAN 871, Penn State). The row-level files aren't included; only
 summary tables are published, and state counts from 1 to 10 are withheld. See [`data/README.md`](data/README.md).
-
-Code is under the [MIT License](LICENSE), which doesn't cover the data.
 
 ---
 
