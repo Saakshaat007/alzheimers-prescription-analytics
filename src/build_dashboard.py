@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def build() -> str:
     tables = {
         path.stem: json.loads(pd.read_csv(path).to_json(orient="values"))
-        for path in sorted((ROOT / "data").glob("*.csv"))
+        for path in sorted((ROOT / "data").rglob("*.csv"))
     }
     template = (ROOT / "src" / "dashboard_template.html").read_text(encoding="utf-8")
     return template.replace("__DATA__", json.dumps(tables, separators=(",", ":")))

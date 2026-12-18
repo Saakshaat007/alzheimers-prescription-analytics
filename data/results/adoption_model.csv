@@ -1,0 +1,7 @@
+comparison,odds_ratio,low_95,high_95,states
+Medicare vs commercial,4.805,3.537,6.848,33
+Medicaid vs commercial,0.133,0.001,0.348,33
+Under 65 vs 75-84,1.332,0.677,2.098,33
+65-74 vs 75-84,1.743,1.424,2.147,33
+85+ vs 75-84,0.174,0.116,0.22,33
+Men vs women,1.483,1.246,1.757,33

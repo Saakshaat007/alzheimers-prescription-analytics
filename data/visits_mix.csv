@@ -1,0 +1,21 @@
+dimension,level,drug_class,visits
+payer,Commercial,Antibody,2691
+payer,Commercial,Symptomatic,9295
+payer,Medicaid,Antibody,18
+payer,Medicaid,Symptomatic,468
+payer,Medicare,Antibody,14207
+payer,Medicare,Symptomatic,9928
+payer,Other or unknown,Antibody,
+payer,Other or unknown,Symptomatic,29
+age_group,65-74,Antibody,4783
+age_group,65-74,Symptomatic,2537
+age_group,75-84,Antibody,10344
+age_group,75-84,Symptomatic,9593
+age_group,85+,Antibody,1532
+age_group,85+,Symptomatic,7396
+age_group,Under 65,Antibody,259
+age_group,Under 65,Symptomatic,194
+gender,Female,Antibody,9292
+gender,Female,Symptomatic,12855
+gender,Male,Antibody,7626
+gender,Male,Symptomatic,6865

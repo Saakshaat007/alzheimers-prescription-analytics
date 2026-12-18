@@ -3,64 +3,156 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alzheimer's Prescription Analytics</title>
-<meta name="description" content="Interactive dashboard of 51.3M U.S. Alzheimer's prescriptions, Sep 2022 to Aug 2025.">
+<title>Alzheimer's Drug Market Analytics</title>
+<meta name="description" content="How infused antibodies are changing Alzheimer's care, and why pharmacy data misses it. Interactive analysis of two U.S. datasets.">
 <script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js"></script>
 <style>
-:root{color-scheme:light;--page:#f6f7f9;--surface:#fff;--ink:#191919;--muted:#5f6368;--line:#e3e5e8;--s1:#257de0;--s2:#f47230;--s3:#00b894}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#101010;--surface:#191919;--ink:#efefef;--muted:#a6a6a6;--line:#333;--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+:root{color-scheme:light;--page:#f6f7f9;--surface:#fff;--ink:#191919;--muted:#5f6368;--line:#e3e5e8;--s1:#257de0;--s2:#f47230;--s3:#00b894;--quiet:#8b9097;--m0:#eceef1;--m1:#cce3fd;--m2:#84b9f3;--m3:#338ced;--m4:#1b64be;--m5:#0e3d7e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#101010;--surface:#191919;--ink:#efefef;--muted:#a6a6a6;--line:#333;--s1:#338ced;--s2:#e76624;--s3:#00a888;--quiet:#8b9097;--m0:#2a2a2a;--m1:#0e3d7e;--m2:#1757ac;--m3:#2370cd;--m4:#519ced;--m5:#b6d5f8}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main,header,footer{max-width:1240px;margin:auto;padding:0 24px}
-header{padding-top:36px}
-h1{font-size:30px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
-p{margin:0}.sub,footer{color:var(--muted)}
-a{color:var(--s1)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}
+main,header,footer,nav div{max-width:1240px;margin:auto;padding:0 24px}
+header{padding-top:32px;padding-bottom:18px}
+h1{font-size:31px;line-height:1.2;margin:0 0 8px;max-width:24em;text-wrap:balance}
+p{margin:0}.sub,footer{color:var(--muted)}a{color:var(--s1)}
+nav{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:4px;overflow-x:auto}
+nav a{padding:12px 12px 10px;color:var(--muted);text-decoration:none;white-space:nowrap;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);border-color:var(--s1);font-weight:600}
+.page{display:none;padding-top:24px}.page.on{display:block}
+.lead{max-width:46em;margin-bottom:20px}.lead h2{font-size:24px;line-height:1.25;margin:0 0 6px;text-wrap:balance}.lead p{color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 16px}
 .kpis div,section{background:var(--surface);border:1px solid var(--line);border-radius:10px}
 .kpis div{padding:16px 18px;color:var(--muted);font-size:14px}
 .kpis b{display:block;font-size:28px;line-height:1.25;color:var(--ink)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wide{grid-column:1/-1}
 section{padding:18px;min-width:0}
-h2{font-size:18px;line-height:1.35;margin:0 0 2px}
+h2,h3{font-size:18px;line-height:1.35;margin:0 0 2px}
 section>p{font-size:14px;color:var(--muted)}
+section>p.note{margin-top:8px}
 .controls{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;font-size:13px;color:var(--muted)}
 .controls label{display:flex;align-items:center;gap:6px}
 select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
-select:focus-visible,summary:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
 .plot{height:390px}
 details{font-size:13px;margin-top:6px}summary{cursor:pointer;color:var(--muted)}
 .scroll{max-height:260px;overflow:auto}
 table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}
 th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
-footer{font-size:13px;padding-top:24px;padding-bottom:40px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){main,header,footer{padding-left:14px;padding-right:14px}h1{font-size:25px}.kpis b{font-size:23px}}
+.map{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;max-width:640px;margin:14px auto 10px}
+.map button{aspect-ratio:1;border:0;border-radius:5px;font:600 13px system-ui,sans-serif;padding:0;cursor:pointer;min-width:0}
+.map small{display:block;font-weight:400;font-size:11px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12px;color:var(--muted)}
+.key i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+#mapinfo{text-align:center;min-height:24px;margin-top:10px;color:var(--ink);font-size:14px}
+.slider{display:block;margin:16px 0 0;font-size:14px}.slider input{width:100%;accent-color:var(--s1)}.slider b{float:right}
+.result{font-size:15px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.result b{display:block;font-size:34px;line-height:1.2}
+.text{max-width:46em}.text h3{margin-top:22px}.text h3:first-child{margin-top:0}.text p,.text li{font-size:15px;color:var(--ink)}.text ul{padding-left:20px;margin:6px 0}
+ol.find{margin:10px 0 0;padding-left:22px}ol.find li{margin-bottom:10px;font-size:15px}
+footer{font-size:13px;padding-top:28px;padding-bottom:40px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){main,header,footer,nav div{padding-left:14px;padding-right:14px}h1{font-size:25px}.kpis b{font-size:23px}.map{gap:2px}.map button{font-size:10px}.map small{display:none}}
 </style>
 </head>
 <body>
 <header>
-<h1>Who prescribes Alzheimer's drugs, to whom, and where</h1>
-<p class="sub">U.S. prescriptions, September 2022 to August 2025 · <a href="https://github.com/Saakshaat007/alzheimers-prescription-analytics">Code and findings on GitHub</a></p>
+<h1>Alzheimer's care is moving to infusions that pharmacy data can't see</h1>
+<p class="sub">Two U.S. datasets, one market: 51.3M pharmacy prescriptions and 154K recorded doctor visits · <a href="https://github.com/Saakshaat007/alzheimers-prescription-analytics">Code and methods on GitHub</a></p>
 </header>
+<nav aria-label="Sections"><div>
+<a href="#overview">Overview</a><a href="#launches">New drugs</a><a href="#patients">Who and where</a><a href="#pharmacy">Pharmacy market</a><a href="#price">Price gap</a><a href="#outlook">Forecast</a><a href="#methods">Methods</a>
+</div></nav>
 <main>
+
+<div class="page" id="page-overview">
 <div class="kpis" id="kpis"></div>
 <div class="grid">
-<section><h2>Generic volume rises slowly while brands shrink</h2><p>Monthly totals. Generics are about 99% of volume, so brands get their own view.</p>
+<section><h2>Antibody visits overtook older drugs in July 2025</h2><p>Recorded doctor visits per month where an Alzheimer's drug was involved.</p><div class="plot" id="o1"></div><details><summary>Show data table</summary><div class="scroll" id="to1"></div></details></section>
+<section><h2>What the two datasets say together</h2>
+<ol class="find">
+<li><b>Pharmacy data misses the new market.</b> It holds 484 antibody prescriptions in three years, because infusions are mostly given and billed in clinics.</li>
+<li><b>The new drugs mostly added visits.</b> Antibody visits rose from 239 to 16,918 a year, while visits for older drugs fell 10%.</li>
+<li><b>Adoption is very uneven.</b> Florida and Texas supply 53% of recorded antibody visits. <a href="#patients">See the map</a></li>
+<li><b>The old market is a steady generic business.</b> Generics are 99% of pharmacy prescriptions, growing about 3% a year. <a href="#outlook">See the forecast</a></li>
+<li><b>Retail brings in 2.4 times the dollars per prescription</b> of long-term care, for the same drugs. <a href="#price">See the breakdown</a></li>
+</ol>
+<p class="note">A share of visits isn't a share of patients: infusion patients come in far more often. <a href="#launches">Try the calculator</a></p></section>
+</div></div>
+
+<div class="page" id="page-launches">
+<div class="lead"><h2>Three launches, three very different curves</h2><p>Aduhelm never took off. Leqembi grew once Medicare broadened coverage in July 2023. Kisunla followed a path Leqembi had already opened.</p></div>
+<div class="grid">
+<section><h3>Kisunla started faster than Leqembi did</h3><p>Cumulative recorded visits, counted from each drug's first month with a visit.</p><div class="plot" id="l1"></div><details><summary>Show data table</summary><div class="scroll" id="tl1"></div></details></section>
+<section><h3>Leqembi still leads by a wide margin</h3><p>Recorded visits per month, with key decisions marked.</p><div class="plot" id="l2"></div><details><summary>Show data table</summary><div class="scroll" id="tl2"></div></details></section>
+<section class="wide"><h3>How many patients could that be?</h3><p>The data counts visits, not people. Set how often each kind of patient comes in to see what the last 12 months could mean for patients.</p>
+<div class="grid"><div>
+<label class="slider">Antibody visits per patient per year <b id="fav"></b><input type="range" id="fa" min="6" max="26" value="20"></label>
+<label class="slider">Older-drug visits per patient per year <b id="fov"></b><input type="range" id="fo" min="1" max="8" value="3"></label></div>
+<p class="result" id="calc" aria-live="polite"></p></div>
+<p class="note">The starting values are my assumptions, not measurements. For scale, infusions every two weeks mean 26 a year, and every four weeks mean 13.</p></section>
+</div></div>
+
+<div class="page" id="page-patients">
+<div class="lead"><h2>Antibody visits vary sharply by state, insurance and age</h2><p>These charts cover September 2024 to August 2025 unless you change the period.</p></div>
+<div class="grid">
+<section class="wide"><h3>Oklahoma and Florida lead, while four states show no antibody visits</h3><p>Antibody share of recorded Alzheimer's drug visits. Select a state for its numbers.</p>
+<div class="controls"><label>Period <select id="mp"><option>Last 12 months</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025 to August</option></select></label></div>
+<div class="map" id="map"></div><div class="key" id="key"></div><p id="mapinfo" aria-live="polite"></p><details><summary>Show data table</summary><div class="scroll" id="tm"></div></details></section>
+<section><h3>Medicare visits have 4.8 times the odds of commercial ones</h3><p>Odds that a visit is for an antibody, holding the other factors and the state constant. Lines show 95% intervals.</p><div class="plot" id="p1"></div><details><summary>Show data table</summary><div class="scroll" id="tp1"></div></details></section>
+<section><h3>The oldest patients mostly stay on older drugs</h3><p>Recorded visits by drug type and patient group.</p><div class="controls"><label>Group by <select id="px"><option value="age_group">Age</option><option value="payer">Payer</option><option value="gender">Gender</option></select></label></div><div class="plot" id="p2"></div><details><summary>Show data table</summary><div class="scroll" id="tp2"></div></details></section>
+</div></div>
+
+<div class="page" id="page-pharmacy">
+<div class="lead"><h2>The pharmacy market is generic, steady and split between two channels</h2><p>51.3M prescriptions worth $21.8B, September 2022 to August 2025.</p></div>
+<div class="grid">
+<section><h3>Generic volume rises slowly while brands shrink</h3><p>Monthly totals. Generics are about 99% of volume, so brands get their own view.</p>
 <div class="controls"><label>Product type <select id="q1t"><option value="g">Generic</option><option value="b">Brand and branded generic</option></select></label><label>Measure <select id="q1m"><option value="trx">Prescriptions</option><option value="usd">Pharmacy dollars</option></select></label><label>Channel <select id="q1c"><option>All</option><option>Retail</option><option>Long-Term Care</option></select></label></div>
 <div class="plot" id="q1"></div><details><summary>Show data table</summary><div class="scroll" id="t1"></div></details></section>
-<section><h2>Women aged 75 and over are the largest group</h2><p>Prescriptions by age band and gender. Unspecified values are left out.</p>
+<section><h3>Women aged 75 and over are the largest group</h3><p>Prescriptions by age band and gender. Unspecified values are left out.</p>
 <div class="controls"><label>Show <select id="q2v"><option>All prescriptions</option><optgroup label="By channel"><option>Retail</option><option>Long-Term Care</option></optgroup><optgroup label="By product type"><option>Brand</option><option>Branded Generic</option><option>Generic</option></optgroup></select></label></div>
 <div class="plot" id="q2"></div><details><summary>Show data table</summary><div class="scroll" id="t2"></div></details></section>
-<section><h2>Internal medicine leads, and neurology is almost all retail</h2><p>Totals by prescriber specialty, split by channel.</p>
+<section><h3>Internal medicine leads, and neurology is almost all retail</h3><p>Totals by prescriber specialty, split by channel.</p>
 <div class="controls"><label>Measure <select id="q3m"><option value="trx">Prescriptions</option><option value="usd">Pharmacy dollars</option></select></label><label>Show top <select id="q3n"><option>5</option><option selected>10</option><option>15</option><option>25</option></select></label></div>
 <div class="plot" id="q3"></div><details><summary>Show data table</summary><div class="scroll" id="t3"></div></details></section>
-<section><h2>Most drugs lean retail, with Zunveyl the exception</h2><p>Each product's split between channels. Hover for totals.</p>
+<section><h3>Most drugs lean retail, with Zunveyl the exception</h3><p>Each product's split between channels. Hover for totals.</p>
 <div class="controls"><label>Measure <select id="q4m"><option value="trx">Prescriptions</option><option value="usd">Pharmacy dollars</option></select></label><label>Show top <select id="q4n"><option>5</option><option>10</option><option selected>15</option></select></label></div>
 <div class="plot" id="q4"></div><details><summary>Show data table</summary><div class="scroll" id="t4"></div></details></section>
-</div>
+
+</div></div>
+
+<div class="page" id="page-price">
+<div class="lead"><h2>Same drugs, less than half the dollars</h2><p>A retail prescription brings in about $570 and a long-term care one about $239. The obvious explanation is that long-term care uses cheaper drugs. The data rules that out.</p></div>
+<div class="kpis" id="pk"></div>
+<div class="grid">
+<section class="wide"><h3>Every major product earns less in long-term care</h3><p>Average pharmacy dollars per prescription, 15 largest products by spending.</p><div class="plot" id="g1" style="height:520px"></div><details><summary>Show data table</summary><div class="scroll" id="tg1"></div></details>
+<p class="note">The data has no days of supply, so it can't separate lower prices from shorter fills. That is the next question to ask.</p></section>
+</div></div>
+
+<div class="page" id="page-outlook">
+<div class="lead"><h2>The dips were the calendar, not the patients</h2><p>Month length and workdays explain about 74% of the movement around the generic trend. A model that knows the calendar forecasts better than the simple rules.</p></div>
+<div class="grid">
+<section class="wide"><h3>Generic prescriptions should hold near 1.4M to 1.5M a month</h3><p>Six-month forecast. The shaded range uses the largest miss seen in past tests.</p><div class="plot" id="f1"></div><details><summary>Show data table</summary><div class="scroll" id="tf1"></div></details></section>
+<section class="wide"><h3>The calendar model had the smallest average miss at every horizon</h3><p>Average absolute error when forecasting past months using only earlier data.</p><div class="plot" id="f2"></div><details><summary>Show data table</summary><div class="scroll" id="tf2"></div></details>
+<p class="note">With only 13 to 18 test months per horizon, the ranking is a guide, not proof. The model also ran 1.4% to 2.9% low, so treat the forecast as slightly cautious.</p></section>
+</div></div>
+
+<div class="page" id="page-methods"><section class="text">
+<h3>The two datasets</h3><p>Pharmacy prescriptions come from a National Prescription Audit extract (202,499 rows, September 2022 to August 2025). Doctor visits come from a separate state-level extract (496,791 rows, September 2019 to August 2025). Only summary tables are published here.</p>
+<h3>What to keep in mind</h3><ul>
+<li>Visits are recorded counts, not national estimates. If the panel covers some clinics better than others, state shares will reflect that.</li>
+<li>About 87% of the visit rows carry no visit count and were left out.</li>
+<li>State counts from 1 to 10 are withheld.</li>
+<li>Visits aren't patients. One person on an infusion can account for many visits a year.</li>
+<li>The odds describe patterns in visits. They don't show that insurance or age causes the difference.</li></ul>
+<h3>Key dates</h3><ul>
+<li>Leqembi gained traditional approval and broader Medicare coverage in July 2023 (<a href="https://cms.gov/newsroom/press-releases/statement-broader-medicare-coverage-leqembi-available-following-fda-traditional-approval">CMS</a>).</li>
+<li>Biogen said in January 2024 that it would discontinue Aduhelm (<a href="https://www.alz.org/alzheimers-dementia/treatments/aducanumab">Alzheimer's Association</a>).</li>
+<li>Kisunla was approved in July 2024, given every four weeks (<a href="https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-adults-alzheimers-disease">FDA</a>).</li>
+<li>Leqembi can move from every two weeks to every four weeks after 18 months, approved January 2025 (<a href="https://practicalneurology.com/news/leqembi-maintenance-dosing-approved-by-the-fda/2473771/">Practical Neurology</a>).</li></ul>
+<h3>Full write-up</h3><p>See the <a href="https://github.com/Saakshaat007/alzheimers-prescription-analytics/blob/main/docs/methodology.md">methodology</a> and <a href="https://github.com/Saakshaat007/alzheimers-prescription-analytics/blob/main/docs/findings.md">findings</a> on GitHub.</p>
+</section></div>
 </main>
-<footer>Built by Saakshaat Saini from summary tables of a National Prescription Audit (NPA) extract. Dollars are pharmacy dollars as reported in the source. Long-Term Care is the source's only non-retail channel.</footer>
+<footer>Built by Saakshaat Saini.</footer>
 <script>
 const D=__DATA__;
 const $=id=>document.getElementById(id), css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -76,6 +168,47 @@ function draw(id,traces,over){
   l.xaxis={...ax,...over.xaxis};l.yaxis={...ax,...over.yaxis};
   Plotly.react(id,traces,l,{displayModeBar:false,responsive:true});
 }
+
+const AB=["Leqembi","Kisunla","Aduhelm"], COL={Leqembi:"--s1",Kisunla:"--s2",Aduhelm:"--s3"};
+const VM={};D.visits_monthly.forEach(([m,g,v])=>(VM[m]??={})[g]=v);
+const months=Object.keys(VM).sort(), ab=m=>sum(AB.map(g=>VM[m][g]||0)), old=m=>VM[m].Symptomatic||0, total=m=>sum(Object.values(VM[m]));
+const line=(x,y,n,c,h="%{y:,.0f}",w=2)=>({x,y,name:n,mode:"lines",line:{color:css(c),width:w},hovertemplate:h+"<extra>"+n+"</extra>"});
+const timeAxis={type:"date",showgrid:false,hoverformat:"%B %Y"};
+function o1(){draw("o1",[line(months,months.map(ab),"Antibodies","--s1"),line(months,months.map(old),"Older drugs","--quiet")],{hovermode:"x unified",xaxis:timeAxis,yaxis:{rangemode:"tozero",title:{text:"Recorded visits"}}});
+ table("to1",["Month","Antibodies","Older drugs"],months.map(m=>[m,ab(m),old(m)]))}
+function l1(){const rows=AB.map(g=>{let c=0;return months.filter(m=>VM[m][g]).slice(0,g==="Aduhelm"?24:30).map(m=>c+=VM[m][g])}),n=Math.max(...rows.map(r=>r.length));
+ draw("l1",AB.map((g,i)=>line(rows[i].map((_,j)=>j+1),rows[i],g,COL[g])),{hovermode:"x unified",xaxis:{showgrid:false,title:{text:"Months since first recorded visit"},range:[1,16],hoverformat:"d",tickvals:[1,3,6,9,12,15],tickprefix:""},yaxis:{range:[0,4200],title:{text:"Cumulative visits"}}});
+ table("tl1",["Month",...AB],[...Array(16)].map((_,i)=>[String(i+1),...rows.map(r=>r[i]??"–")]))}
+function l2(){const x=months.filter(m=>m>="2021-07"),ev=[["2023-07","Medicare broadens<br>Leqembi coverage",1500,"right"],["2024-07","Kisunla<br>approved",1850,"right"]];
+ draw("l2",AB.map(g=>line(x,x.map(m=>VM[m][g]||0),g,COL[g])),{hovermode:"x unified",xaxis:timeAxis,yaxis:{rangemode:"tozero",range:[0,2000],title:{text:"Recorded visits"}},shapes:ev.map(e=>({type:"line",x0:e[0],x1:e[0],y0:0,y1:e[2],line:{color:css("--muted"),width:1.5,dash:"6px,4px"}})),annotations:ev.map(e=>({x:e[0],y:e[2],text:e[1],showarrow:false,xanchor:e[3],yanchor:"top",xshift:-6,align:"right",font:{size:12,color:css("--ink")}}))});
+ table("tl2",["Month",...AB],x.map(m=>[m,...AB.map(g=>VM[m][g]||0)]))}
+function calc(){const r=months.slice(-12),a=sum(r.map(ab)),o=sum(r.map(old)),fa=+$("fa").value,fo=+$("fo").value,s=100*(a/fa)/(a/fa+o/fo);$("fav").textContent=fa;$("fov").textContent=fo;
+ $("calc").innerHTML=`<b>${s.toFixed(0)}% of patients</b>on antibodies, under these assumptions, compared with ${(100*a/(a+o)).toFixed(0)}% of visits for the two drug types.`}
+const POS=`AK:0,0 ME:0,10 VT:1,9 NH:1,10 WA:2,0 ID:2,1 MT:2,2 ND:2,3 MN:2,4 IL:2,5 WI:2,6 MI:2,7 NY:2,8 RI:2,9 MA:2,10 OR:3,0 NV:3,1 WY:3,2 SD:3,3 IA:3,4 IN:3,5 OH:3,6 PA:3,7 NJ:3,8 CT:3,9 CA:4,0 UT:4,1 CO:4,2 NE:4,3 MO:4,4 KY:4,5 WV:4,6 VA:4,7 MD:4,8 DE:4,9 AZ:5,1 NM:5,2 KS:5,3 AR:5,4 TN:5,5 NC:5,6 SC:5,7 DC:5,8 OK:6,3 LA:6,4 MS:6,5 AL:6,6 GA:6,7 HI:7,0 TX:7,3 FL:7,8`.split(/\s+/).map(x=>{const [s,p]=x.split(":");return [s,...p.split(",").map(Number)]});
+const BIN=[["No antibody visits","--m0"],["Under 10%","--m1"],["10% to 24%","--m2"],["25% to 39%","--m3"],["40% to 59%","--m4"],["60% or more","--m5"]];
+const inkOn=h=>{const [r,g,b]=[1,3,5].map(i=>{const c=parseInt(h.slice(i,i+2),16)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4}),l=.2126*r+.7152*g+.0722*b;return 1.05/(l+.05)>(l+.05)/.0573?"#fff":"#191919"};
+function map(){const rows=Object.fromEntries(D.visits_state.filter(r=>String(r[0])===$("mp").value).map(r=>[r[1],r]));
+ const info=s=>{const r=rows[s];if(!r||r[3]===null||r[3]<30)return [null,"too few visits to show a share"];if(r[2]===null)return ["w",`fewer than 11 antibody visits out of ${full(r[3])}`];const p=100*r[2]/r[3];return [p,`${p.toFixed(0)}% (${full(r[2])} of ${full(r[3])} visits)`]};
+ $("map").innerHTML="";POS.forEach(([s,y,x])=>{const [p,t]=info(s),b=document.createElement("button"),i=p===null?-1:p==="w"?1:p===0?0:p<10?1:p<25?2:p<40?3:p<60?4:5;b.style.gridRow=y+1;b.style.gridColumn=x+1;
+ const bg=i<0?css("--surface"):css(BIN[i][1]);b.style.background=bg;b.style.color=i<0?css("--muted"):inkOn(bg);if(i<0)b.style.boxShadow="inset 0 0 0 1px "+css("--line");
+ b.innerHTML=s+`<small>${p===null?"–":p==="w"?"low":p.toFixed(0)+"%"}</small>`;b.setAttribute("aria-label",s+": "+t);b.title=s+": "+t;b.onclick=b.onmouseenter=b.onfocus=()=>$("mapinfo").textContent=s+": "+t;$("map").append(b)});
+ $("key").innerHTML=BIN.map(([n,c])=>`<span><i style="background:var(${c})"></i>${n}</span>`).join("")+`<span><i style="box-shadow:inset 0 0 0 1px var(--muted)"></i>Under 30 visits</span>`;$("mapinfo").textContent="";
+ table("tm",["State","Antibody visits","All visits","Share"],Object.values(rows).filter(r=>r[3]!==null).sort((a,b)=>(b[2]??5)-(a[2]??5)).map(r=>[r[1],r[2]??"under 11",r[3],r[2]===null||r[3]<30?"–":(100*r[2]/r[3]).toFixed(0)+"%"]))}
+function p1(){const r=[...D.adoption_model].reverse().map(x=>[x[0].replace("75-84","ages 75-84"),...x.slice(1)]);
+ draw("p1",[{x:r.map(x=>x[1]),y:r.map(x=>x[0]),mode:"markers",marker:{size:11,color:css("--s1")},error_x:{type:"data",symmetric:false,array:r.map(x=>x[3]-x[1]),arrayminus:r.map(x=>x[1]-x[2]),color:css("--s1"),thickness:2,width:0},customdata:r.map(x=>[x[2],x[3]]),hovertemplate:"%{x:.2f} times the odds<br>95% interval %{customdata[0]:.2f} to %{customdata[1]:.2f}<extra></extra>"}],{showlegend:false,xaxis:{type:"log",range:[-1.3,1],tickvals:[.1,.2,.5,1,2,5,10],ticktext:["0.1x","0.2x","0.5x","Same","2x","5x","10x"],title:{text:"Odds of an antibody visit"}},yaxis:{showgrid:false,ticksuffix:"  "},shapes:[{type:"line",x0:1,x1:1,yref:"paper",y0:0,y1:1,line:{color:css("--muted"),width:1.5,dash:"6px,4px"}}]});
+ table("tp1",["Comparison","Odds ratio","Low","High"],[...r].reverse().map(x=>[x[0],...x.slice(1,4).map(v=>v.toFixed(2))]))}
+function p2(){const d=$("px").value,order={age_group:["Under 65","65-74","75-84","85+"],payer:["Medicare","Commercial","Medicaid"],gender:["Female","Male"]}[d],f=(l,c)=>(D.visits_mix.find(r=>r[0]===d&&r[1]===l&&r[2]===c)||[])[3]??0;
+ draw("p2",[["Antibody","Antibodies","--s1"],["Symptomatic","Older drugs","--quiet"]].map(([k,n,c])=>({type:"bar",x:order,y:order.map(l=>f(l,k)),name:n,marker:{color:css(c),cornerradius:4,line:{color:css("--surface"),width:1}},hovertemplate:"%{y:,.0f} visits<extra>"+n+", %{x}</extra>"})),{xaxis:{type:"category",showgrid:false},yaxis:{title:{text:"Recorded visits"}}});
+ table("tp2",["Group","Antibodies","Older drugs"],order.map(l=>[l,f(l,"Antibody"),f(l,"Symptomatic")]))}
+function g1(){const r=[...D.price_by_product].reverse(),y=r.map(x=>name(x[0]));
+ draw("g1",[{x:r.flatMap(x=>[x[3],x[2],null]),y:y.flatMap(n=>[n,n,null]),mode:"lines",line:{color:css("--line"),width:3},hoverinfo:"skip",showlegend:false},...[["Retail",2,"--s1"],["Long-Term Care",3,"--s2"]].map(([n,i,c])=>({x:r.map(x=>x[i]),y,name:n,mode:"markers",marker:{size:11,color:css(c),line:{width:2,color:css("--surface")}},customdata:r.map(x=>x[4]),hovertemplate:"$%{x:,.0f}<br>retail is %{customdata:.1f}x long-term care<extra>"+n+"</extra>"}))],{xaxis:{tickprefix:"$",rangemode:"tozero",title:{text:"Pharmacy dollars per prescription"}},yaxis:{showgrid:false,ticksuffix:"  "}});
+ table("tg1",["Product","Retail $","Long-term care $","Ratio"],[...r].reverse().map(x=>[name(x[0]),x[2],x[3],x[4].toFixed(2)]))}
+function f1(){const g={};D.monthly_trx.filter(r=>r[1]==="Generic").forEach(r=>g[r[0]]=(g[r[0]]||0)+r[3]);const m=Object.keys(g).sort(),l=m.at(-1),F=D.forecast,x=[l,...F.map(r=>r[0])],j=i=>[g[l],...F.map(r=>r[i])];
+ draw("f1",[{x:[...x,...[...x].reverse()],y:[...j(3),...j(2).reverse()],fill:"toself",fillcolor:css("--s2")+"2b",line:{width:0},mode:"lines",name:"Range from past misses",hoverinfo:"skip"},line(m,m.map(k=>g[k]),"Actual","--s1"),{...line(x,j(1),"Forecast","--s2"),customdata:x.map((_,i)=>i?[F[i-1][2],F[i-1][3]]:[g[l],g[l]]),hovertemplate:"%{y:,.0f} (%{customdata[0]:,.0f} to %{customdata[1]:,.0f})<extra>Forecast</extra>"}],{hovermode:"x unified",xaxis:timeAxis,yaxis:{range:[0,1750000],tickformat:"~s",title:{text:"Prescriptions"}}});
+ table("tf1",["Month","Forecast","Low","High"],F)}
+function f2(){const R=D.forecast_scorecard,hs=[1,3,6],ms=["Trend and calendar","Damped trend smoothing","Drift","Last month","Same month last year"],f=(m,h)=>R.find(r=>r[0]===m&&r[1]===h);
+ draw("f2",[...hs].reverse().map((h,j)=>[h,2-j]).map(([h,i])=>({type:"bar",orientation:"h",y:[...ms].reverse(),x:[...ms].reverse().map(m=>f(m,h)[2]),name:h===1?"1 month ahead":h+" months ahead",marker:{color:css(["--s1","--s2","--s3"][i]),cornerradius:4,line:{color:css("--surface"),width:1}},hovertemplate:"%{x:.1f}% average miss<extra>"+h+" ahead, %{y}</extra>"})),{xaxis:{ticksuffix:"%",title:{text:"Average miss"}},yaxis:{showgrid:false,ticksuffix:"  "},legend:{orientation:"h",x:0,y:1.02,yanchor:"bottom",traceorder:"reversed"}});
+ table("tf2",["Model","1 month","3 months","6 months"],ms.map(m=>[m,...hs.map(h=>f(m,h)[2].toFixed(1)+"%")]))}
 function q1(){
   const usd=$("q1m").value==="usd"; $("q1c").disabled=usd; if(usd)$("q1c").value="All";
   const ch=$("q1c").value, types=$("q1t").value==="g"?["Generic"]:["Brand","Branded Generic"], col={Generic:"--s1",Brand:"--s2","Branded Generic":"--s3"};
@@ -99,11 +232,17 @@ function bars(id,tid,rows,usd,share){
 }
 function q3(){const usd=$("q3m").value==="usd";[...$("q3n").options].forEach(o=>o.disabled=usd&&+o.value>10);if(usd&&+$("q3n").value>10)$("q3n").value="10";bars("q3","t3",split(usd?D.specialty_spend:D.specialty_trx,+$("q3n").value),usd,false)}
 function q4(){const usd=$("q4m").value==="usd";bars("q4","t4",split(usd?D.product_spend:D.product_trx,+$("q4n").value),usd,true)}
-const tot=sum(D.monthly_trx.map(r=>r[3])), part=f=>sum(D.monthly_trx.filter(f).map(r=>r[3]))/tot*100;
-$("kpis").innerHTML=[[short(tot),"prescriptions over 36 months"],[short(sum(D.monthly_spend.map(r=>r[2])),1),"in pharmacy dollars"],[part(r=>r[1]==="Generic").toFixed(0)+"%","of prescriptions are generic"],[part(r=>r[2]===CH[1]).toFixed(0)+"%","go through long-term care"]].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("");
-const all=()=>{q1();q2();q3();q4()};
-[["q1t",q1],["q1m",q1],["q1c",q1],["q2v",q2],["q3m",q3],["q3n",q3],["q4m",q4],["q4n",q4]].forEach(([i,f])=>$(i).addEventListener("change",f));
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",all);all();
+
+const kp=(id,a)=>$(id).innerHTML=a.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join("");
+const last2=months.slice(-2),abRx=sum(D.product_trx.filter(r=>["LEQEMBI","KISUNLA","ADUHELM"].includes(r[0])).map(r=>r[2])),rx=sum(D.monthly_trx.map(r=>r[3])),yr=n=>sum(months.slice(...n).map(old));
+kp("kpis",[[(100*sum(last2.map(ab))/sum(last2.map(total))).toFixed(0)+"%","of recorded drug visits in July and August 2025 were for antibodies"],[full(abRx),"antibody prescriptions out of "+short(rx)+" in pharmacy data"],["−"+(100-100*yr([-12])/yr([-36,-24])).toFixed(0)+"%","change in older-drug visits over the last two years"],[(100*sum(D.monthly_trx.filter(r=>r[1]==="Generic").map(r=>r[3]))/rx).toFixed(0)+"%","of pharmacy prescriptions are generic"]]);
+const G=Object.fromEntries(D.price_gap);kp("pk",[["$"+full(G["Retail price"]),"per retail prescription"],["$"+full(G["Long-term care price"]),"per long-term care prescription"],["$"+full(G["Same drug, different dollars"]),"of the gap: same drug, fewer dollars"],["$"+full(Math.abs(G["Product mix"])),"of the gap: different mix of drugs"]]);
+const PAGES={overview:[o1],launches:[l1,l2,calc],patients:[map,p1,p2],pharmacy:[q1,q2,q3,q4],price:[g1],outlook:[f1,f2],methods:[]};
+function show(scroll){const id=PAGES[location.hash.slice(1)]?location.hash.slice(1):"overview";document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+id));
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+id?(a.setAttribute("aria-current","page"),a.parentNode.scrollTo({left:a.offsetLeft-60})):a.removeAttribute("aria-current"));PAGES[id].forEach(f=>f());if(scroll===true)window.scrollTo(0,0)}
+[["q1t",q1],["q1m",q1],["q1c",q1],["q2v",q2],["q3m",q3],["q3n",q3],["q4m",q4],["q4n",q4],["mp",map],["px",p2]].forEach(([i,f])=>$(i).addEventListener("change",f));
+["fa","fo"].forEach(i=>$(i).addEventListener("input",calc));
+addEventListener("hashchange",()=>show(true));matchMedia("(prefers-color-scheme: dark)").addEventListener("change",show);show();
 </script>
 </body>
 </html>
